@@ -1,11 +1,12 @@
 def precision_at_k(retrieved_ids: list, relevant_ids: set, k: int) -> float:
     if k <= 0:
         raise ValueError("k must be greater than zero")
-
     relevant_count = 0
-
     for chunk_id in retrieved_ids[:k]:
         if chunk_id in relevant_ids:
             relevant_count += 1
 
     return relevant_count / k
+
+def recall_at_k(retrieved_ids: list, relevant_ids: set, k: int) -> float:
+    pass
