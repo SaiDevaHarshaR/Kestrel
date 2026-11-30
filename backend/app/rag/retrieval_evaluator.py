@@ -27,4 +27,13 @@ def reciprocal_rank(retrieved_ids: list, relevant_ids: set) -> float:
             return 0.0
 
 def mean_reciprocal_rank(queries: list) -> float:
-    pass
+    rr_total = 0
+
+    for query in queries:
+        rr = reciprocal_rank(
+            query["retrieved_ids"],
+            query["relevant_ids"]
+        )
+        rr_total += rr
+
+    return rr_total / len(queries)
