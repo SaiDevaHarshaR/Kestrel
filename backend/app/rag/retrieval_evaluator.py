@@ -20,4 +20,8 @@ def recall_at_k(retrieved_ids: list, relevant_ids: set, k: int) -> float:
     return relevant_count / len(relevant_ids)
 
 def reciprocal_rank(retrieved_ids: list, relevant_ids: set) -> float:
-    pass
+    for rank, chunk_id in enumerate(retrieved_ids, start=1):
+        if chunk_id in relevant_ids:
+            return 1 / rank
+        else:
+            return 0.0
