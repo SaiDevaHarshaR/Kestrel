@@ -25,3 +25,6 @@ def reciprocal_rank(retrieved_ids: list, relevant_ids: set) -> float:
             return 1 / rank
         else:
             return 0.0
+
+def mean_reciprocal_rank(queries: list) -> float:
+    pass
