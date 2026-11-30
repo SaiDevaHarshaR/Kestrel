@@ -3,11 +3,9 @@ import json
 import math
 import sqlite3
 from pathlib import Path
-
 from google import genai
 from ..core.config import settings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
 
 # Project paths
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
