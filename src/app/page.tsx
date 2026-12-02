@@ -234,25 +234,7 @@ export default function Home() {
               EXPLORE THE AI LAB <ArrowUpRight size={16}/>
             </a>
           </div>
-          <div className="lab-terminal">
-            <div className="terminal-bar">
-              <span><i/> <i/> <i/></span>
-              <span>KESTREL / INTELLIGENCE INTERFACE</span>
-              <span>SYS.001</span>
-            </div>
-            <div className="terminal-content">
-              <span className="terminal-muted">visitor@kestrel:~$</span>
-              <p>What makes an AI agent reliable?</p>
-              <div className="terminal-response">
-                <span>KESTREL RESPONSE / CONCEPT</span>
-                <p>Reliability requires bounded execution, verifiable tool permissions, meaningful evaluation and observable state transitions.</p>
-              </div>
-              <div className="terminal-input">
-                <span>visitor@kestrel:~$</span>
-                <span className="terminal-cursor"/>
-              </div>
-            </div>
-          </div>
+
         </div>
       </section>
 
