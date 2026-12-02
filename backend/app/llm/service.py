@@ -6,7 +6,7 @@ from typing import Iterator
 def generate_response_stream(prompt: str) -> Iterator[str]:
     try:
         stream = client.models.generate_content_stream(
-            model="gemini-3.8-flash",
+            model="gemini-3.5-flash-lite",
             contents=prompt
         )
         for chunk in stream:
