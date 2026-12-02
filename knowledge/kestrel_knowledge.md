@@ -339,7 +339,7 @@ Databricks, SQL, Delta Lake
 AWS, Kubernetes, Terraform
 
 
-# 11. Kestrel — AI Engineer Digital Twin
+# 11. Kestrel - AI Engineer Digital Twin
 
 ## Product Identity
 
