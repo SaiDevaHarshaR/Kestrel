@@ -7,6 +7,7 @@ import {
   ArrowDownRight, ArrowUpRight, ArrowRight, Sparkles,
   Github, Linkedin, Menu, X, Command, Activity
 } from "lucide-react";
+import AiLab from "@/components/AiLab";
 import { motion, AnimatePresence } from "framer-motion";
 
 const WorldScene = dynamic(() => import("@/components/WorldScene"), {
