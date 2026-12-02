@@ -2,11 +2,9 @@
 from pydantic import BaseModel
 from fastapi import FastAPI, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
-
 from .core.config import settings, Settings
 from .core.dependencies import get_settings
 from .agents.first_graph import graph
-
 
 app = FastAPI(
     title=settings.app_name,
