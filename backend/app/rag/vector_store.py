@@ -142,50 +142,34 @@ def tokenize(text: str):
 def bm25_scores(query: str, documents: list[str]):
     tokenized = [tokenize(doc) for doc in documents]
     query_terms = tokenize(query)
-
     total_docs = len(tokenized)
-
     if not total_docs:
         return []
-
     avg_length = sum(map(len, tokenized)) / total_docs
     frequencies = [Counter(doc) for doc in tokenized]
-
     document_frequency = Counter()
-
     for terms in frequencies:
         document_frequency.update(terms.keys())
-
     scores = []
-
     for terms in frequencies:
         score = 0.0
         doc_length = len(terms)
-
         for term in query_terms:
             tf = terms.get(term, 0)
-
             if not tf:
                 continue
-
             df = document_frequency[term]
             idf = math.log(
                 1 + (total_docs - df + 0.5) / (df + 0.5)
             )
-
             k1 = 1.5
             b = 0.75
-
             denominator = tf + k1 * (
                 1 - b + b * doc_length / (avg_length or 1)
             )
-
             score += idf * (tf * (k1 + 1)) / denominator
-
         scores.append(score)
-
     return scores
-
 
 def retrieve_documents(question: str, n_results: int = 5):
     query_embedding = generate_embeddings([question])[0]
