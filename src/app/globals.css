@@ -235,3 +235,162 @@ body { margin:0; background:var(--ink); color:var(--paper); }
 }
 
 
+/* KESTREL AI LAB - LIVE CHAT */
+
+.terminal-reset {
+  background: transparent;
+  border: 0;
+  color: #91a9d4;
+  display: grid;
+  place-items: center;
+}
+
+.terminal-reset:disabled {
+  opacity: .4;
+}
+
+.terminal-messages {
+  max-height: 390px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #33496f transparent;
+}
+
+.terminal-message {
+  margin: 22px 0;
+}
+
+.terminal-message p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #cbd9f2;
+  line-height: 1.85;
+  margin: 9px 0;
+}
+
+.terminal-message.assistant {
+  border-left: 2px solid #7ce6c3;
+  padding-left: 14px;
+}
+
+.terminal-message.user {
+  padding-left: 12px;
+}
+
+.terminal-welcome > p {
+  color: #9eafcc;
+  line-height: 1.9;
+}
+
+.terminal-suggestions {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.terminal-suggestions button {
+  text-align: left;
+  padding: 11px 13px;
+  color: #b7c9e9;
+  background: rgba(100,135,205,.07);
+  border: 1px solid rgba(143,174,239,.16);
+  font: 10px 'DM Mono', monospace;
+  transition: .2s;
+}
+
+.terminal-suggestions button:hover {
+  border-color: #82a8ed;
+  background: rgba(100,135,205,.15);
+}
+
+.terminal-suggestions button span {
+  color: #8fb4ff;
+  margin-right: 10px;
+}
+
+.terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 12px;
+  border: 1px solid rgba(143,174,239,.3);
+  background: rgba(115,151,225,.07);
+}
+
+.terminal-form input {
+  flex: 1;
+  min-width: 0;
+  color: #e2ecff;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: 11px 'DM Mono', monospace;
+}
+
+.terminal-form input::placeholder {
+  color: #647797;
+}
+
+.terminal-form button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: #dbe6ff;
+  border: 0;
+  color: #101a2c;
+}
+
+.terminal-form button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.terminal-thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  color: #9bb9ff;
+  font-size: 10px;
+}
+
+.terminal-spinner {
+  animation: terminal-spin 1s linear infinite;
+}
+
+@keyframes terminal-spin {
+  to { transform: rotate(360deg); }
+}
+
+.terminal-error {
+  color: #ffaaaa;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+.terminal-system-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: #7185a8;
+  font: 8px 'DM Mono', monospace;
+}
+
+@media (max-width: 600px) {
+  .terminal-content {
+    padding: 18px;
+  }
+
+  .terminal-system-note {
+    font-size: 7px;
+  }
+}
+
