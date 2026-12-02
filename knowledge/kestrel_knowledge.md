@@ -338,6 +338,85 @@ Databricks, SQL, Delta Lake
 
 AWS, Kubernetes, Terraform
 
+
+# 11. Kestrel — AI Engineer Digital Twin
+
+## Product Identity
+
+Kestrel is an AI Engineer Digital Twin and engineering portfolio platform.
+
+Its purpose is to represent an AI engineer's technical identity, projects, engineering knowledge, architecture decisions, and practical capabilities through an interactive AI-powered experience.
+
+Kestrel is designed to go beyond a conventional static portfolio by combining professional information with an AI assistant grounded in documented engineering knowledge.
+
+## Current Technology Stack
+
+- Frontend: Next.js, React, TypeScript.
+- Backend: Python and FastAPI.
+- Agent orchestration: LangGraph.
+- LLM provider: Google Gemini API.
+- Current generation model: gemini-3.5-flash-lite.
+- Embeddings: gemini-embedding-001.
+- Retrieval: Vector-based semantic search.
+- Vector storage: SQLite-backed vector database.
+- Knowledge source: Markdown documentation.
+
+## Implemented Backend Components
+
+- FastAPI application.
+- Health-check endpoint.
+- Chat endpoint.
+- LangGraph workflow.
+- Context retrieval.
+- Context budgeting.
+- Technical/general question routing.
+- Separate technical and general response nodes.
+- Gemini-powered response generation.
+- Vector knowledge-base ingestion and retrieval.
+
+## Current AI Request Workflow
+
+1. User submits a question through the chat API.
+2. LangGraph receives the question.
+3. The retrieval node searches the knowledge base.
+4. The context builder selects relevant documents within a token budget.
+5. The question is classified into technical or general.
+6. The corresponding agent generates a response.
+7. The response is returned through FastAPI.
+
+## Current Validation Status
+
+- Vector database contains 23 document chunks.
+- Direct retrieval has been tested.
+- Gemini generation has been tested successfully using gemini-3.5-flash-lite.
+- End-to-end POST /chat has returned a response successfully.
+- Retrieval quality still requires improvement for Kestrel-specific questions.
+
+## Known Limitations
+
+- Knowledge base contains substantial professional-profile information but needs more Kestrel-specific documentation.
+- Question routing currently uses keyword-based classification.
+- Retrieval relevance and context selection require further evaluation.
+- Frontend-to-backend AI integration requires validation.
+
+## Planned Engineering Improvements
+
+These are roadmap items, not confirmed implementations:
+
+- Advanced context engineering.
+- Hierarchical memory.
+- Conversation memory.
+- Hybrid retrieval and reranking.
+- GraphRAG.
+- Agent evaluation framework.
+- Prompt-injection and context-poisoning defenses.
+- LLM observability.
+- Multi-provider model fallback.
+- Interview simulation agent.
+- Job description analysis agent.
+- Engineering research assistant.
+
+
 **Your strongest differentiator:** Combining AI agents with enterprise data systems, cloud infrastructure and actual business workflows, rather than focusing exclusively on chatbot development.
 
 **One important distinction:** My certifications are passed, My Sahasra project is deployed, and my other portfolio projects demonstrate hands-on development. my  advanced architecture and model-serving topics include both practical experience and ongoing learning; they shouldn't all be represented as production-level expertise without further evidence.

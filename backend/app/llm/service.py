@@ -1,4 +1,4 @@
-from ..llm.client import client
+﻿from ..llm.client import client
 from fastapi import HTTPException
 from google import genai
 from google.genai import errors
@@ -19,7 +19,7 @@ def generate_response_stream(prompt: str) -> Iterator[str]:
         )
 def generate_response(prompt :str) -> str:
     try:
-        response = client.models.generate_content( model='gemini-3.8-flash',contents=prompt )
+        response = client.models.generate_content( model='gemini-3.5-flash-lite',contents=prompt )
         if not response or not response.text:
             raise HTTPException(status_code=502, detail="AI returned an empty response.",)
         return response.text
