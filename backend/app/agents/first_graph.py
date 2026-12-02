@@ -13,6 +13,7 @@ class State(TypedDict):
     category: str
     context: str
     prompt: str
+    answer: str
 
 def retrieve_context(state: State ):
     question = state["question"]
