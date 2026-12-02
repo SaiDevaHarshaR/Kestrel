@@ -234,7 +234,7 @@ export default function Home() {
               EXPLORE THE AI LAB <ArrowUpRight size={16}/>
             </a>
           </div>
-
+         <AiLab />
         </div>
       </section>
 
