@@ -1,11 +1,10 @@
-
-from pydantic import BaseModel
 from fastapi import FastAPI, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
 from .core.config import settings, Settings
 from .core.dependencies import get_settings
 from .agents.first_graph import graph
-
+from typing import Annotated
+from pydantic import BaseModel, StringConstraints
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version
@@ -22,14 +21,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
+query = Annotated[str,StringConstraints(min_length=1, max_length=4000,strip_whitespace=True)]
+class ChatRequest(BaseModel):
+    query: str
 class HealthCheck(BaseModel):
     status: str
     app_name: str
 
 
-class ChatRequest(BaseModel):
-    query: str
+
 
 
 class ChatResponse(BaseModel):
