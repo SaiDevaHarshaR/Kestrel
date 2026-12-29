@@ -4,12 +4,12 @@ from .core.config import settings, Settings
 from .core.dependencies import get_settings
 from .agents.first_graph import graph
 from typing import Annotated
+from fastapi import HTTPException
 from pydantic import BaseModel, StringConstraints
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version
 )
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -20,35 +20,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 querytext = Annotated[str,StringConstraints(min_length=1, max_length=4000,strip_whitespace=True)]
 class ChatRequest(BaseModel):
     query: querytext
 class HealthCheck(BaseModel):
     status: str
     app_name: str
-
-
-
-
-
 class ChatResponse(BaseModel):
     answer: str
     category: str
 
-
-@app.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest):
-    result = graph.invoke({
-        "question": request.query,
-        "status": "pending",
-        "category": ""
-    })
-
-    return ChatResponse(
-        answer=result["answer"],
-        category=result["category"]
-    )
 
 
 @app.get(
