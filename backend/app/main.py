@@ -21,9 +21,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-query = Annotated[str,StringConstraints(min_length=1, max_length=4000,strip_whitespace=True)]
+querytext = Annotated[str,StringConstraints(min_length=1, max_length=4000,strip_whitespace=True)]
 class ChatRequest(BaseModel):
-    query: str
+    query: querytext
 class HealthCheck(BaseModel):
     status: str
     app_name: str
