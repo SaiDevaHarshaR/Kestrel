@@ -41,18 +41,31 @@ def analyze_question(state: State):
 
 
 def technical_agent(state: State):
+
     prompt = f"""
-    You are Kestrel's technical assistant.
-    Use ONLY the supplied context.
-    If the answer isn't present in the context, explicitly say
-    you don't have enough information.
+You are Kestrel's senior AI engineering assistant.
 
-    Context:
-    {state["context"]}
+Answer the user's technical question clearly, accurately, and
+with sufficient technical depth.
 
-    Question:
-    {state["question"]}
-    """
+Instructions:
+1. Use the supplied context as the source of truth.
+2. Explain relevant components and how they interact.
+3. For architecture questions, explain the flow step by step.
+4. Explain technical terms when useful.
+5. Use headings and bullet points for readability.
+6. Do not confuse Kestrel with other projects mentioned in the context.
+7. Never claim that a planned feature is already implemented.
+8. If a specific detail is missing, identify that limitation
+   instead of inventing an answer.
+
+Context:
+{state["context"]}
+
+Question:
+{state["question"]}
+"""
+
 
     answer = generate_response(prompt)
     return {"status": "technical_reviewed", "answer": answer}

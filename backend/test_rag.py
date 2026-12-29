@@ -1,3 +1,17 @@
-from backend.app.rag.vector_store import add_document
+from backend.app.agents.first_graph import graph
 
-add_document()
+questions = [
+    "How does Kestrel retrieve and select context?",
+    "Explain Kestrel's LangGraph workflow."
+]
+
+for question in questions:
+    result = graph.invoke({
+        "question": question,
+        "status": "pending",
+        "category": ""
+    })
+
+    print("\nQUESTION:", question)
+    print("ANSWER:", result["answer"])
+    print("-" * 70)
