@@ -79,39 +79,31 @@ def add_document(text: str, source: str):
         chunk_size=800,
         chunk_overlap=120
     )
-
     chunks = []
-
     for section, content in split_markdown_sections(text):
         for chunk in splitter.split_text(content):
             chunks.append({
                 "text": chunk,
                 "section": section
             })
-
     if not chunks:
         return
-
     embeddings = generate_embeddings(
         [chunk["text"] for chunk in chunks]
     )
-
     if len(chunks) != len(embeddings):
         raise RuntimeError("Embedding count mismatch.")
-
     with get_connection() as conn:
         conn.execute(
             "DELETE FROM documents WHERE json_extract(metadata, '$.source') = ?",
             (source,)
         )
-
         for i, chunk in enumerate(chunks):
             metadata = {
                 "source": source,
                 "chunk_index": i,
                 "section": chunk["section"]
             }
-
             conn.execute("""
                 INSERT INTO documents
                 (id, document, metadata, embedding)
@@ -123,15 +115,12 @@ def add_document(text: str, source: str):
                 json.dumps(embeddings[i])
             ))
 
-
 def cosine_similarity(a: list[float], b: list[float]) -> float:
     dot = sum(x * y for x, y in zip(a, b))
     norm_a = math.sqrt(sum(x * x for x in a))
     norm_b = math.sqrt(sum(x * x for x in b))
-
     if not norm_a or not norm_b:
         return 0.0
-
     return dot / (norm_a * norm_b)
 
 
