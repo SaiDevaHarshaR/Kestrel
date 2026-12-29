@@ -7,7 +7,6 @@ import {
   Stars,
   Sparkles,
   OrbitControls,
-  Environment,
 } from "@react-three/drei";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
