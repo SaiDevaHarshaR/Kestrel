@@ -1,4 +1,4 @@
-from backend.app.agents.first_graph import graph
+from app.agents.first_graph import graph
 
 questions = [
     "How does Kestrel retrieve and select context?",
