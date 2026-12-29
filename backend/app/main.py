@@ -30,7 +30,25 @@ class ChatResponse(BaseModel):
     answer: str
     category: str
 
+@app.post("/chat", response_model=ChatResponse)
+def chat(request: ChatRequest):
+    try:
+        result = graph.invoke({
+            "question": request.query,
+            "status": "pending",
+            "category": ""
+        })
 
+        return ChatResponse(
+            answer=result["answer"],
+            category=result["category"]
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="An unexpected error occurred while processing your request."
+        )
 
 @app.get(
     "/health",
