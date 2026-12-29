@@ -185,7 +185,6 @@ export default function WorldScene() {
           autoRotate
           autoRotateSpeed={0.35}
         />
-        <Environment preset="night" />
       </Canvas>
 
       <div className="world-vignette" />
